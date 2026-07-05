@@ -1,0 +1,10 @@
+# Node.js dependencies
+node_modules/
+
+# Tauri build
+src-tauri/target/
+
+# Database files (keep structure but not data)
+db/*.json
+
+
