@@ -12,7 +12,7 @@ use tauri::Manager;
 use std::path::PathBuf;
 use tauri::State;
 
-// Note struct modeling the properties you requested
+// Note struct - modeling the properties
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Note {
     title: String,      // Stock / Coin / Commodity name
@@ -29,7 +29,7 @@ pub struct NotebookState {
 
 // Helper function to resolve the local project db/ directory and load files
 fn load_or_create_notes() -> (Vec<Note>, PathBuf) {
-    // Start at the current running directory (usually src-tauri during dev)
+    // Start at the current running directory (usually src-tauri)
     let mut path = PathBuf::from(".");
     
     // Push ".." to step up to the root project directory, then into "db"
@@ -38,8 +38,6 @@ fn load_or_create_notes() -> (Vec<Note>, PathBuf) {
     
     // Ensure the db directory actually exists. If it doesn't, create it automatically.
     let _ = std::fs::create_dir_all(&path);
-    
-    // Target the specific filename
     path.push("notes.json");
 
     // If the file doesn't exist yet, return an empty list and the path to create it later
@@ -137,7 +135,6 @@ fn search_notes(
 fn main() {
     tauri::Builder::default()
         .setup(|app| {
-            // No longer passing &app.app_handle() since we are using a local relative path
             let (initial_notes, storage_path) = load_or_create_notes();
             
             app.manage(NotebookState {
